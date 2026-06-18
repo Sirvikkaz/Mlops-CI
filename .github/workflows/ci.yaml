@@ -1,0 +1,36 @@
+name: CI Workflow
+
+on:  #this on push tells us that github action should run the code anytime there is a push to main or pull request
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+#test is more like create a cloud ubuntu,then checkoutcode, download
+#the code, and set up, is more like download python of a particular version
+#
+#
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v2
+
+    - name: Set up Python
+      uses: actions/setup-python@v2
+      with:
+        python-version: '3.9'
+
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install pytest streamlit
+
+    - name: Run tests
+      run: |
+        pytest _test.py
